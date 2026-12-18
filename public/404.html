@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting…</title>
+    <script>
+      // GitHub Pages only serves static files. When a user hits a sub-route
+      // directly or refreshes, capture the path and bounce it back to the
+      // app root so the frontend can handle routing.
+      (function () {
+        var path = window.location.pathname;
+        var search = window.location.search;
+        var base = "/orphan7-pilot";
+
+        if (path && path.startsWith("/") && !path.startsWith("//") && !path.includes("://")) {
+          window.location.replace(
+            window.location.origin + base + "/?p=" + encodeURIComponent(path + search)
+          );
+        } else {
+          window.location.replace(window.location.origin + base + "/");
+        }
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
