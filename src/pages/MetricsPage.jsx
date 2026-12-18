@@ -23,7 +23,7 @@ export default function MetricsPage() {
         <Badge variant="info">{metricDefinitions.length} metrics configured</Badge>
       </div>
       <p className="text-muted" style={{ marginBottom: '1.25rem' }}>
-        Targets and frequencies are admin-configurable. No hard-coded values — all 24 metrics are stored as definitions.
+        Targets and frequencies are admin-configurable. No hard-coded values - all 24 metrics are stored as definitions.
       </p>
 
       <div className="filters">

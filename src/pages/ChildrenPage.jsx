@@ -69,7 +69,7 @@ export default function ChildrenPage() {
               <tr key={c.id}>
                 <td className="text-bold">{c.code}</td>
                 <td>{c.name}</td>
-                <td>{c.dob ? new Date().getFullYear() - new Date(c.dob).getFullYear() : '—'}</td>
+                <td>{c.dob ? new Date().getFullYear() - new Date(c.dob).getFullYear() : '-'}</td>
                 <td>{c.school} · Gr {c.grade}</td>
                 <td>{c.baselineScore}%</td>
                 <td className="text-success text-bold">{c.currentScore}%</td>

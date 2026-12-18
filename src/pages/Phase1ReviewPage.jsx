@@ -65,7 +65,7 @@ export default function Phase1ReviewPage() {
             stored as admin-configurable records.
           </li>
           <li>
-            <strong>Data Hygiene:</strong> Staging contains 14 live child records mixed with 43 synthetic records — must
+            <strong>Data Hygiene:</strong> Staging contains 14 live child records mixed with 43 synthetic records - must
             be cleaned before active development.
           </li>
           <li>

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Card from "@components/ui/Card";
 import Badge from "@components/ui/Badge";
 import { children, caregivers, careCircle, metricDefinitions, metricRecords } from "@data/mockData";
+import { evaluateRecord } from "@utils/scoring";
 
 export default function CapturePage() {
   const [subjectId, setSubjectId] = useState("child-1");
@@ -28,7 +29,7 @@ export default function CapturePage() {
     <div>
       <h1 className="page-title">Field Metric Capture</h1>
       <p className="page-subtitle">
-        Mobile-first capture form — data entered at source, never re-typed at head office.
+        Mobile-first capture form - data entered at source, never re-typed at head office.
       </p>
 
       <Card style={{ maxWidth: 560 }}>
@@ -72,7 +73,7 @@ export default function CapturePage() {
             <select value={metricId} onChange={(e) => setMetricId(e.target.value)} className="select-full">
               {subjectMetrics.map((m) => (
                 <option key={m.id} value={m.id}>
-                  {m.id} — {m.name} ({m.dimension})
+                  {m.id} - {m.name} ({m.dimension})
                 </option>
               ))}
             </select>
@@ -124,6 +125,7 @@ export default function CapturePage() {
             {metricRecords.slice(0, 6).map((r) => {
               const child = children.find((c) => c.id === r.subjectId);
               const metric = metricDefinitions.find((m) => m.id === r.metricId);
+              const evaluation = evaluateRecord(r, metric);
               return (
                 <tr key={r.id}>
                   <td>{child?.name || r.subjectId}</td>
@@ -131,8 +133,22 @@ export default function CapturePage() {
                   <td>{r.period}</td>
                   <td>{r.value}</td>
                   <td>
-                    <Badge variant={r.status === "Met" ? "success" : r.status === "Partly Met" ? "warning" : "danger"}>
-                      {r.status}
+                    <Badge
+                      variant={
+                        evaluation.status === "met"
+                          ? "success"
+                          : evaluation.status === "partly-met"
+                            ? "warning"
+                            : evaluation.status === "not-met"
+                              ? "danger"
+                              : evaluation.status === "overdue"
+                                ? "danger"
+                                : evaluation.status === "pending"
+                                  ? "info"
+                                  : "default"
+                      }
+                    >
+                      {evaluation.status}
                     </Badge>
                   </td>
                   <td>{r.capturedBy}</td>

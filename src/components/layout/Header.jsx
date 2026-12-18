@@ -1,6 +1,7 @@
 import React from 'react';
 import Badge from '@components/ui/Badge';
 import { roleOptions } from '@data/mockData';
+import { DATA_SOURCE } from '@data/config';
 import styles from './Header.module.css';
 
 export default function Header({ userRole, onRoleChange }) {
@@ -23,6 +24,9 @@ export default function Header({ userRole, onRoleChange }) {
             <option key={r} value={r} style={{ color: '#0f172a' }}>{r}</option>
           ))}
         </select>
+        <Badge variant={DATA_SOURCE === 'live' ? 'success' : 'warning'}>
+          Data: {DATA_SOURCE}
+        </Badge>
         <Badge variant="info" className={styles.pilotBadge}>Pilot · 8 weeks</Badge>
       </div>
     </header>
